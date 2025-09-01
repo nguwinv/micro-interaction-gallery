@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Micro‑Interaction Gallery — HTML/CSS/JS (Vanilla)</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <h1>Micro‑Interaction Gallery <span class="muted">(HTML/CSS/JS)</span></h1>
+        <div class="switch">
+          <button id="themeToggle" class="toggle" role="switch" aria-checked="false" aria-label="Toggle dark mode"><span class="knob" aria-hidden="true"></span></button>
+          <span class="muted" id="themeLabel">Light</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <p class="muted">Each card demonstrates a focused interaction, built accessibly with progressive enhancement. Try mouse, touch, and keyboard.</p>
+    </main>
+
+    <section class="grid">
+      <!-- 1. Ripple Button -->
+      <article class="card reveal">
+        <h2>Ripple Button</h2>
+        <p>Click to see a material‑style ripple. Honors <code>prefers‑reduced‑motion</code>.</p>
+        <div class="demo">
+          <button class="btn btn-ripple">Click me</button>
+        </div>
+      </article>
+
+      <!-- 2. Like / Favorite toggle -->
+      <article class="card reveal">
+        <h2>Like Toggle</h2>
+        <p>Accessible toggle with ARIA state and a subtle pop animation.</p>
+        <div class="demo like">
+          <button class="heart" aria-pressed="false" aria-label="Like">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21s-6.716-4.406-9.293-6.983A6.5 6.5 0 1 1 12 5.207a6.5 6.5 0 1 1 9.293 8.81C18.716 16.594 12 21 12 21Z" stroke-width="1.75"/>
+            </svg>
+          </button>
+          <span class="muted" id="likeStatus">Not liked</span>
+        </div>
+      </article>
+
+      <!-- 3. Copy to clipboard + toast -->
+      <article class="card reveal">
+        <h2>Copy to Clipboard + Toast</h2>
+        <p>Copies text using the Clipboard API and shows a toast announcement.</p>
+        <div class="demo copy-row">
+          <input class="input" id="copyInput" value="npm i awesome‑package" aria-label="Command to copy"/>
+          <button class="btn" id="copyBtn">Copy</button>
+        </div>
+      </article>
+
+      <!-- 4. Tooltip (CSS‑only) -->
+      <article class="card reveal">
+        <h2>Tooltip (CSS‑only)</h2>
+        <p>No JavaScript required. Appears on hover and focus.</p>
+        <div class="demo">
+          <span class="tip" data-tip="This action is safe.">
+            <button class="btn">Hover or focus me</button>
+          </span>
+        </div>
+      </article>
+
+      <!-- 5. Accordion (details/summary) -->
+      <article class="card reveal">
+        <h2>Accordion</h2>
+        <p>Native <code>&lt;details&gt;</code> with animated content expansion.</p>
+        <div class="demo">
+          <details>
+            <summary><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>What’s inside?</summary>
+            <div class="content"><div>
+              <ul>
+                <li>Keyboard accessible by default</li>
+                <li>Screen‑reader friendly</li>
+                <li>Lightweight and semantic</li>
+              </ul>
+            </div></div>
+          </details>
+        </div>
+      </article>
+
+      <!-- 6. Email validation -->
+      <article class="card reveal">
+        <h2>Inline Email Validation</h2>
+        <p>Constraint Validation API with clear status text (ARIA live region).</p>
+        <div class="demo field">
+          <label for="email">Email</label>
+          <input class="input" id="email" type="email" placeholder="name@example.com" autocomplete="email" required />
+          <div id="status" class="status" aria-live="polite"></div>
+        </div>
+      </article>
+
+      <!-- 7. Skeleton loader -->
+      <article class="card reveal">
+        <h2>Skeleton Loader</h2>
+        <p>Shimmer placeholder replaced with content after async work.</p>
+        <div class="demo">
+          <div id="skeletonCard" class="card box skeleton" aria-busy="true" aria-label="Loading card"></div>
+        </div>
+      </article>
+
+      <!-- 8. Reveal on scroll -->
+      <article class="card reveal">
+        <h2>Reveal on Scroll</h2>
+        <p>IntersectionObserver fades items in as they enter the viewport.</p>
+        <div class="demo">
+          <button class="btn" id="addBoxes">Add 6 boxes</button>
+          <div id="boxWrap" style="display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin-top:12px"></div>
+        </div>
+      </article>
+    </section>
+
+    <div class="toasts" id="toasts" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
